@@ -16,20 +16,6 @@ After installation extension is available in Scandiweb -> Menu Manager, where yo
 * Please add the following information: Menu Item Title (label that will be displayed on front end), URL Type (select one: Custom URL / CMS Page / Category), Parent (level of menu item, root is the 1st level), Open Type (Same Window / New Window), Menu Item Status, Menu Item Sort Order. NOTE: In order to add Home Page URL, please use “Custom URL” type and “/” as Custom URL path.
 * Click “Save”, you will see new item appearing in “Assigned Menu Items” tab
 * Some layout update input is needed in order to replace main navigation with the newly created menu. In your theme’s default.xml please add the following (replace “identifier” parameter with your menu identifier):
- 
-<?xml version="1.0"?>
-<page xmlns:xsi="http://www.w3.org/2001/XMLSchemainstance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
-   <body>
-       <move element="custom.topnav" destination="store.menu" after=""/>
-       <referenceContainer name="page.top">
-           <block class="Scandiweb\Menumanager\Block\Menu" name="custom.navigation" template="html/menu.phtml" ttl="3600">
-               <arguments>
-                   <argument name="identifier" xsi:type="string">main_navigation</argument>
-               </arguments>
-           </block>
-       </referenceContainer>
-   </body>
-</page>
 
 Afterwards:
 Flush Magento Cache
